@@ -27,12 +27,13 @@ Every mode of `design-system-build` has a definition of done, and every run ends
 
 ## How it works
 
-Three skills, one per role:
+Four skills, one per role:
 
 | Skill | Role | What it does |
 |---|---|---|
 | [`design-system-build`](skills/design-system-build/SKILL.md) | Process owner | Clarifies the product, runs the gates, freezes design tokens, builds components with Storybook, builds pages by page type, and extends or updates the system |
 | [`design-system-visual`](skills/design-system-visual/SKILL.md) | Visual designer | Chooses a partner aesthetic skill with you, shows visual directions before building, designs the look of components and pages, and hands the chosen direction back to become tokens |
+| [`design-system-iterate`](skills/design-system-iterate/SKILL.md) | Component designer | States what one component must tell the user, compares forms, studies references, builds working proposals and refines them until you choose one, then hands it back to be built |
 | [`design-system-review`](skills/design-system-review/SKILL.md) | Gatekeeper and synchronizer | Reviews every change against the system and classifies each finding as a violation, a system gap or an outdated system |
 
 ```
@@ -104,7 +105,7 @@ The CLI detects your installed agents and asks where to install. Skills go into 
 
 ### Manually
 
-Copy (or symlink) `skills/design-system-build`, `skills/design-system-visual` and `skills/design-system-review` into your agent's skills directory:
+Copy (or symlink) `skills/design-system-build`, `skills/design-system-visual`, `skills/design-system-iterate` and `skills/design-system-review` into your agent's skills directory:
 
 | Agent | Project | Global |
 |---|---|---|
@@ -123,6 +124,7 @@ Add this to the project's `AGENTS.md` (or whatever rules file the agent reads):
 ```markdown
 Before building any UI users will see, read <path>/skills/design-system-build/SKILL.md and follow its process.
 For visual directions and the look of components and pages, read <path>/skills/design-system-visual/SKILL.md.
+To explore or refine one component before building it, read <path>/skills/design-system-iterate/SKILL.md.
 When reviewing UI changes, read <path>/skills/design-system-review/SKILL.md.
 ```
 
@@ -135,6 +137,7 @@ There are no commands to remember. Describe what you want and the agent loads th
 - "Build a strategy performance page following the dashboard rules."
 - "Make the primary color feel calmer."
 - "This landing page looks generic. Redesign it."
+- "This chart feels unrefined. Show me other ways to present the same data, with better motion."
 - "Which design skill should we use for the visuals?"
 - "Review this pull request against the design system."
 - "Are DESIGN.md and the tokens out of sync?"
@@ -149,7 +152,7 @@ Used when available; without them, the skills explain how to do the same work by
 | [shadcn/ui](https://ui.shadcn.com/docs/skills) skill and CLI | Base components |
 | [Storybook MCP](https://storybook.js.org/docs/ai/mcp/overview) | Letting agents read the component list, write stories and run tests |
 | [@google/design.md](https://github.com/google-labs-code/design.md) CLI | `lint`, `diff` and `export` for `DESIGN.md` |
-| [Playwright](https://playwright.dev) | Visual regression and screenshots |
+| [Playwright](https://playwright.dev) | Visual regression, screenshots, and checking rendered proposals |
 
 ## What it does not guarantee
 
@@ -188,10 +191,15 @@ skills/
   design-system-visual/
     SKILL.md
     references/    partner skills (choice by need, comparison, freshness, discovery), trial procedure, hand-off, exploring directions by hand, common defaults
+  design-system-iterate/
+    SKILL.md
+    references/    sources to learn technique from, motion in proposals
+    scripts/       check-render.mjs: contrast, legibility, overflow and button height of rendered proposals
   design-system-review/
     SKILL.md
     references/    checks, classifying findings, report format
 tests/design-check/  regression tests for design-check.sh
+tests/check-render/  regression tests for check-render.mjs (needs Playwright)
 scripts/             validation for this repository
 .claude-plugin/      Claude Code plugin and marketplace manifests
 ```
