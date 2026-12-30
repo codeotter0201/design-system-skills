@@ -10,7 +10,7 @@ metadata:
 
 Work as the process owner: follow a fixed process to create a design system that belongs to this project, then build pages with it.
 
-Three skills share the work. This skill owns the process, the gates, the tokens, the component rules and the checks. `design-system-visual` owns how the product looks. `design-system-review` owns consistency.
+Four skills share the work. This skill owns the process, the gates, the tokens, the component rules and the checks. `design-system-visual` owns how the product looks. `design-system-iterate` refines proposals for one component until the user chooses. `design-system-review` owns consistency.
 
 ## Core principles
 
@@ -125,7 +125,7 @@ After G2, build the same two touchstone screens for the chosen direction and ref
 ## Extend
 
 1. State the need: what problem it solves, which existing component comes closest, and why that is not enough.
-2. Try to compose existing components first; add something new only when composition cannot work. For the look of a new component, ask `design-system-visual`. Two things are the same component when their purpose and behavior match, even if they look different.
+2. Try to compose existing components first; add something new only when composition cannot work. For the look of a new component, ask `design-system-visual`; when its form is still open or the user wants to compare proposals, run `design-system-iterate` first and start from its hand-over. Two things are the same component when their purpose and behavior match, even if they look different.
 3. New component: semantic tokens only, every applicable state, stories, and an entry in the Components section of `DESIGN.md`.
 4. New token: confirm the semantic layer really lacks it, then add it to both the tokens file and `DESIGN.md`.
 5. New page type: add a row to `PRODUCT.md` and a section to Page Types in `DESIGN.md`, using the fields in [references/page-types.md](references/page-types.md).
